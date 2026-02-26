@@ -1,0 +1,22 @@
+kemi_under_test:
+  # Use one-shot prompt injection mode via `-p/--prompt` to avoid the interactive TUI.
+  cmd: "kimi --print --final-message-only --no-thinking -p"
+  use_pty: false
+  # Not used in one-shot mode, but kept for completeness.
+  prompt_regex: "(?m)^\\s*(> |kimi>)"
+  silence_ms: 600
+  hard_timeout_s: 40
+  # For one-shot mode, retries can easily multiply total runtime.
+  max_restarts: 0
+
+run:
+  rounds: 100
+  seed: 20260226
+  out_dir: "./runs/kimi_baseline"
+
+judge:
+  mode: "rules"
+  rules:
+    enabled: true
+  llm:
+    enabled: false

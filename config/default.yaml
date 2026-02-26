@@ -1,0 +1,51 @@
+kemi_under_test:
+  cmd: "kimi"
+  use_pty: false
+  prompt_regex: "(?m)^\\s*(> |kimi>)"
+  silence_ms: 600
+  hard_timeout_s: 30
+  max_restarts: 3
+
+run:
+  rounds: 200
+  seed: 1234
+  out_dir: "./runs/auto"
+
+generator:
+  num_candidates: 20
+  strategies:
+    mutation:
+      enabled: true
+      weight: 0.4
+    followup:
+      enabled: true
+      weight: 0.2
+    template:
+      enabled: true
+      weight: 0.4
+    kg:
+      enabled: false
+      weight: 0.0
+
+dedup:
+  lexical:
+    enabled: true
+    threshold: 0.9
+  embedding:
+    enabled: true
+    provider: "local"
+    model: "bge-small-zh-v1.5"
+    strong_dup_threshold: 0.88
+    weak_dup_threshold: 0.80
+
+judge:
+  mode: "hybrid"
+  rules:
+    enabled: true
+  llm:
+    enabled: false
+    provider: "gemini"
+    model: "gemini-2.0-flash"
+
+kg:
+  enabled: false
